@@ -105,6 +105,13 @@ function startExternalApiServer({ onMemoCreated, port } = {}) {
         });
       }
 
+      if (pathname === '/api/memos/options') {
+        if (req.method !== 'GET') {
+          return sendJson(res, 405, { ok: false, error: 'GET 메서드만 지원합니다.' });
+        }
+        return sendJson(res, 200, { ok: true, data: memoDb.getNoteOptions() });
+      }
+
       if (pathname === '/api/memos') {
         if (req.method !== 'POST') {
           return sendJson(res, 405, { ok: false, error: 'POST 메서드만 지원합니다.' });

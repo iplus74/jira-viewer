@@ -15,6 +15,28 @@ let dbInstance = null;
 let SQL = null;
 let dbFilePath = null;
 
+const MEMO_TYPE_OPTIONS = Object.freeze([
+  Object.freeze({ value: '개발', label: '개발', default: true }),
+  Object.freeze({ value: '노트', label: '노트', default: false })
+]);
+
+const MEMO_STATUS_OPTIONS = Object.freeze([
+  Object.freeze({ value: '', label: '(빈값)', default: true }),
+  Object.freeze({ value: '진행중', label: '진행중', default: false }),
+  Object.freeze({ value: '테스트', label: '테스트', default: false }),
+  Object.freeze({ value: '반영', label: '반영', default: false })
+]);
+
+/**
+ * 메모 저장 시 사용하는 타입(type) 및 상태(status) 선택 옵션 목록 반환
+ */
+function getNoteOptions() {
+  return {
+    types: MEMO_TYPE_OPTIONS.map((item) => ({ ...item })),
+    statuses: MEMO_STATUS_OPTIONS.map((item) => ({ ...item }))
+  };
+}
+
 function getDbFilePath() {
   if (!dbFilePath) {
     let baseDir = '';
@@ -668,6 +690,9 @@ async function replaceAllNotesRaw(rows) {
 }
 
 module.exports = {
+  MEMO_TYPE_OPTIONS,
+  MEMO_STATUS_OPTIONS,
+  getNoteOptions,
   exportAllNotesRaw,
   replaceAllNotesRaw,
   getDbFilePath,
