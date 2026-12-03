@@ -2095,6 +2095,14 @@ if (window.memoApi?.onOpenCreate) {
 if (window.memoApi?.onOpenList) {
   window.memoApi.onOpenList(() => openMemoListModal());
 }
+if (window.memoApi?.onExternalCreated) {
+  window.memoApi.onExternalCreated((note) => {
+    if (els.memoListModal && !els.memoListModal.classList.contains('hidden')) {
+      loadMemoList();
+    }
+    showToast(`외부 앱에서 메모가 추가되었습니다: ${note?.title || ''}`);
+  });
+}
 
 // 내보내기/가져오기 모달
 const transferState = { mode: '', kind: '', path: '' };

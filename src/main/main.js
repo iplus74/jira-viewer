@@ -8,6 +8,7 @@ const jiraClient = require('./jiraClient');
 const aiSummary = require('./aiSummary');
 const memoDb = require('./memoDb');
 const dataTransfer = require('./dataTransfer');
+const externalApi = require('./externalApi');
 
 let mainWindow = null;
 const appIconPath = path.join(__dirname, '..', '..', 'build', 'icon.png');
@@ -152,11 +153,23 @@ app.whenReady().then(async () => {
   setupApplicationMenu();
   createWindow();
 
+  externalApi.startExternalApiServer({
+    onMemoCreated: (createdNote) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('memo:external-created', createdNote);
+      }
+    }
+  });
+
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       createWindow();
     }
   });
+});
+
+app.on('will-quit', () => {
+  externalApi.stopExternalApiServer();
 });
 
 app.on('window-all-closed', () => {

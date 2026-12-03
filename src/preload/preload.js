@@ -40,6 +40,11 @@ contextBridge.exposeInMainWorld('memoApi', {
     const handler = () => callback();
     ipcRenderer.on('menu:open-memo-list', handler);
     return () => ipcRenderer.removeListener('menu:open-memo-list', handler);
+  },
+  onExternalCreated: (callback) => {
+    const handler = (_event, note) => callback(note);
+    ipcRenderer.on('memo:external-created', handler);
+    return () => ipcRenderer.removeListener('memo:external-created', handler);
   }
 });
 
